@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="Big Data Exam Preparation Guide - Comprehensive RGPV Style">
+    <title>Big Data Exam Prep (Master Edition)</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --text-main: #e6e6e6;
+            --text-muted: #b0b0b0;
+            --accent-primary: #00bcd4; /* Cyan 500 */
+            --accent-secondary: #ffb300; /* Amber 600 */
+            --accent-tertiary: #f50057; /* Pink A400 */
+            --border-color: #333;
+            --code-bg: #1a1a1a;
+            --success: #00c853;
+            --font-stack: system-ui, -apple-system, sans-serif;
+            --nav-height: 64px;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --card-bg: #f8f9fa;
+            --text-main: #212121;
+            --text-muted: #666;
+            --accent-primary: #006064;
+            --accent-secondary: #ff6f00;
+            --accent-tertiary: #c51162;
+            --border-color: #ddd;
+            --code-bg: #f1f1f1;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        html { font-size: 16px; scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            margin: 0;
+            padding-top: calc(var(--nav-height) + 10px);
+            padding-bottom: 60px;
+            line-height: 1.8;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3, h4, h5 { margin-top: 0; letter-spacing: -0.3px; }
+        h1 { font-size: 1.75rem; color: var(--accent-primary); margin-bottom: 0.5rem; }
+        h2 { font-size: 1.4rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-top: 2.5rem; color: var(--accent-secondary); }
+        
+        /* Card Headers */
+        h3 { font-size: 1.15rem; color: var(--text-main); margin: 0; flex-grow: 1; }
+        
+        h4 { 
+            font-size: 1.05rem; 
+            color: var(--accent-primary); 
+            text-transform: uppercase; 
+            margin-top: 2rem; 
+            margin-bottom: 1rem; 
+            letter-spacing: 0.5px;
+            border-left: 4px solid var(--accent-primary);
+            padding-left: 10px;
+            background: linear-gradient(90deg, rgba(0,229,255,0.05) 0%, rgba(0,0,0,0) 100%);
+        }
+        
+        h5 { font-size: 1rem; color: var(--accent-secondary); margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 700; }
+        
+        p, li { font-size: 1.05rem; margin-bottom: 1rem; text-align: justify; color: var(--text-main); }
+        
+        strong { color: var(--accent-secondary); font-weight: 600; }
+        em { color: var(--accent-primary); font-style: normal; }
+
+        /* --- Layout --- */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Sticky Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--nav-height);
+        }
+        [data-theme="light"] header { background: rgba(255,255,255,0.95); }
+
+        .header-left { display: flex; align-items: center; gap: 10px; }
+
+        /* External Link Button */
+        .external-btn {
+            background: var(--accent-tertiary);
+            color: white;
+            text-decoration: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 10px;
+        }
+        .external-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+        
+        /* Search */
+        .search-wrapper { flex-grow: 1; max-width: 400px; margin: 0 1rem; position: relative; }
+        #searchInput {
+            width: 100%;
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.5rem 0.5rem 0.5rem 2rem;
+            border-radius: 20px;
+            font-size: 16px;
+            outline: none;
+        }
+        #searchInput:focus { border-color: var(--accent-primary); }
+        .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;}
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile Nav */
+        #mobileNav {
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            width: 100%;
+            height: calc(100vh - var(--nav-height));
+            background: var(--bg-color);
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            z-index: 999;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        #mobileNav.open { transform: translateX(0); }
+        .nav-link {
+            display: block;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        /* Question Card */
+        article.question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            padding: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0) 100%);
+        }
+        .card-header:hover { background: rgba(255,255,255,0.03); }
+        
+        .card-content { display: none; padding: 1.5rem; border-top: 1px solid var(--border-color); }
+        .expanded .card-content { display: block; animation: slideDown 0.3s ease-out; }
+        .expanded .chevron { transform: rotate(180deg); }
+        .chevron { transition: transform 0.3s; color: var(--text-muted); }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Specific Content Blocks */
+        .definition-box {
+            background: rgba(0, 188, 212, 0.08);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+
+        .exam-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+        .exam-table th, .exam-table td { padding: 12px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; }
+        .exam-table th { background: rgba(255,255,255,0.05); color: var(--accent-primary); }
+
+        /* Diagram Containers */
+        .diagram-container {
+            background: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 2rem 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        [data-theme="light"] .diagram-container { background: #fff; }
+        
+        svg { max-width: 100%; height: auto; }
+        
+        /* Code Blocks */
+        pre {
+            background: var(--code-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        /* Revision Box */
+        .revision-box {
+            margin-top: 2rem;
+            background: rgba(255, 179, 0, 0.05);
+            border: 1px solid rgba(255, 179, 0, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .revision-box h4 { 
+            color: var(--accent-secondary); 
+            border: none; 
+            margin: 0 0 1rem 0; 
+            padding: 0; 
+            background: none; 
+        }
+
+        /* Floating Back to Top */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            background: var(--accent-primary);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 99;
+        }
+        #backToTop.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+
+        /* Print Styles */
+        @media print {
+            body { background: white; color: black; padding: 0; }
+            header, .copy-btn, #backToTop, .chevron { display: none; }
+            article.question-card { border: none; box-shadow: none; margin-bottom: 3rem; break-inside: avoid; }
+            .card-content { display: block !important; border: none; padding: 0; }
+            .card-header { padding: 0; margin-bottom: 1rem; border-bottom: 2px solid #000; }
+            h3 { font-size: 1.5rem; color: #000; }
+            .diagram-container { border: 1px solid #ccc; background: #fff; }
+            svg text { fill: #000 !important; }
+            svg path, svg rect, svg circle, svg line { stroke: #000 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <button class="icon-btn" id="menuBtn">☰</button>
+            <span class="logo" style="color:var(--accent-primary); font-weight:900;">BDE</span>
+        </div>
+
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search questions...">
+        </div>
+
+        <div style="display: flex; align-items: center;">
+            <button class="icon-btn" id="themeBtn">☀</button>
+            <a href="https://big-data-beige.vercel.app/" target="_blank" class="external-btn">
+                Detailed Notes ↗
+            </a>
+        </div>
+    </header>
+
+    <nav id="mobileNav">
+        <!-- Links populated by JS -->
+    </nav>
+
+    <main class="container">
+        
+        <div style="text-align: center; margin: 2rem 0;">
+            <h1>Big Data Engineering</h1>
+            <p style="color: var(--text-muted);">Long Answer Exam Notes & Visualizations</p>
+        </div>
+
+        <!-- Q1 -->
+        <article class="question-card" id="q1">
+            <div class="card-header">
+                <h3>1. Big Data Definition & The 5 Vs</h3>
+                <span class="chevron">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="definition-box">
+                    <strong>Big Data Definition:</strong> Big Data refers to datasets that are too large, complex, and dynamic for traditional relational database management systems (RDBMS) to capture, manage, and process within a reasonable time frame. It represents a paradigm shift from centralized computing to distributed parallel computing.
+                </div>
+
+                <h4>The Evolution of Big Data</h4>
+                <p>Initially, data was managed by RDBMS (like Oracle, SQL Server). However, with the advent of Web 2.0 (Social Media, eCommerce) and IoT, the nature of data changed. We moved from gigabytes of transactional data to petabytes of behavioral data. Traditional systems hit a bottleneck because they scale <em>vertically</em> (requiring expensive supercomputers), whereas Big Data scales <em>horizontally</em> (using thousands of cheap commodity servers).</p>
+
+                <h4>Detailed Characteristics (The 5 Vs)</h4>
+                
+                <h5>1. Volume (Scale)</h5>
+                <p>This refers to the incredible amount of data generated every second. We are no longer talking about Gigabytes (GB); we deal in Zettabytes (ZB) and Yottabytes (YB).</p>
+                <ul>
+                    <li><strong>Example:</strong> A modern Boeing jet engine generates 10 Terabytes of data every 30 minutes. Multiply that by thousands of flights daily.</li>
+                    <li><strong>Implication:</strong> You cannot store this on a single hard drive (even a 20TB one). You need a distributed file system (like HDFS) that breaks files into chunks and spreads them across thousands of drives.</li>
+                </ul>
+
+                <h5>2. Velocity (Speed)</h5>
+                <p>This is the speed at which data is generated and the pace at which it must be processed. Data has a "shelf life"—insight is valuable only if extracted quickly.</p>
+                <ul>
+                    <li><strong>Batch Velocity:</strong> Data is collected over 24 hours and processed at night (e.g., Bank EOD reports).</li>
+                    <li><strong>Real-time Velocity:</strong> Data must be processed immediately (e.g., Fraud detection algorithms must approve/decline a credit card swipe in milliseconds).</li>
+                </ul>
+
+                <h5>3. Variety (Diversity)</h5>
+                <p>Traditional databases only understood "Structured" data (tables). Big Data includes everything else.</p>
+                <ul>
+                    <li><strong>Structured:</strong> Excel, CSV, SQL tables (10% of world data).</li>
+                    <li><strong>Semi-Structured:</strong> Logs, XML, JSON, Sensor readings (Has tags but no fixed schema).</li>
+                    <li><strong>Unstructured:</strong> Images, CCTV footage, Audio recordings, PDFs (Cannot be queried directly).</li>
+                </ul>
+
+                <h5>4. Veracity (Uncertainty)</h5>
+                <p>This refers to the "trustworthiness" or quality of the data. Big Data is notoriously "dirty."</p>
+                <ul>
+                    <li><strong>Noise:</strong> Social media posts contain typos, slang, and abbreviations that confuse algorithms.</li>
+                    <li><strong>Bias:</strong> Missing values or duplicate records can skew results.</li>
+                    <li><strong>Challenge:</strong> Cleaning terabytes of dirty data is the most time-consuming step in the pipeline.</li>
+                </ul>
+
+                <h5>5. Value (Business Insight)</h5>
+                <p>Having 1PB of data is a liability (storage cost) unless you extract value from it. Value is the end goal.</p>
+                <ul>
+                    <li><strong>Example:</strong> Uber uses data (Volume/Velocity) to predict demand and implement surge pricing, directly increasing revenue (Value).</li>
+                </ul>
+
+                <div class="revision-box">
+                    <h4>📝 Revision Key Points</h4>
+                    <ul>
+                        <li><strong>Volume:</strong> Data at Rest (TB -> ZB).</li>
+                        <li><strong>Velocity:</strong> Data in Motion (Streaming).</li>
+                        <li><strong>Variety:</strong> Data in Many Forms (Structured/Unstructured).</li>
+                        <li><strong>Veracity:</strong> Data in Doubt (Quality).</li>
+                        <li><strong>Value:</strong> Data into Money (ROI).</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- Q2 -->
+        <article class="question-card" id="q2">
+            <div class="card-header">
+                <h3>2. Challenges of Handling Big Data</h3>
+                <span class="chevron">▼</span>
+            </div>
+            <div class="card-content">
+                <p>Adopting Big Data is not merely a software upgrade; it requires a complete overhaul of infrastructure and mindset. The challenges can be categorized into Infrastructure, Processing, and Governance.</p>
+
+                <h4>1. Storage Infrastructure Challenges</h4>
+                <p>Traditional storage (SAN/NAS) is expensive and cannot scale indefinitely. </p>
+                <ul>
+                    <li><strong>Scaling:</strong> Traditional systems scale "Up" (Vertical), which has a physical limit and exponential cost. Big Data scales "Out" (Horizontal), but managing 1,000 cheap servers means hardware failures happen daily. The software must be self-healing.</li>
+                    <li><strong>Cost:</strong> Storing Petabytes on enterprise-grade hardware is prohibitively expensive. Moving to commodity hardware reduces cost but increases complexity.</li>
+                </ul>
+
+                <h4>2. Computational & Processing Challenges</h4>
+                <p>Even if you can store the data, processing it is difficult.</p>
+                <ul>
+                    <li><strong>Serialization:</strong> You cannot bring 1PB of data to a processor (Network bottleneck). You must send the code to the data (Data Locality). Rewriting algorithms to run in parallel (MapReduce) is conceptually difficult.</li>
+                    <li><strong>Latency:</strong> Hadoop was designed for batch processing (throughput), not speed. Making Big Data "interactive" (responding in seconds) requires complex in-memory tools like Spark.</li>
+                </ul>
+
+                <h4>3. Data Integration (ETL)</h4>
+                <p>Data exists in silos across an organization (ERP in SQL, Web Logs in files, Customer Sentiment in API).</p>
+                <ul>
+                    <li><strong>The Veracity Problem:</strong> Integrating these requires complex ETL (Extract, Transform, Load) pipelines. Mismatched formats (e.g., Date formats MM-DD-YY vs DD-MM-YY) can crash pipelines.</li>
+                    <li><strong>Schema Evolution:</strong> Source systems change their structure often. The Big Data system must adapt without breaking.</li>
+                </ul>
+
+                <h4>4. Security and Privacy</h4>
+                <p>Security is the biggest barrier to enterprise adoption.</p>
+                <ul>
+                    <li><strong>Distributed Vulnerability:</strong> In a traditional DB, you secure one server. In Hadoop, you have 1,000 nodes. If one is compromised, the cluster is at risk.</li>
+                    <li><strong>Compliance:</strong> Laws like GDPR (Europe) and HIPAA (Health) require "Right to be Forgotten." Deleting a user's data from an immutable file system like HDFS is technically very hard.</li>
+                    <li><strong>Authentication:</strong> Implementing strong authentication (like Kerberos) in a distributed open-source environment is notoriously complex.</li>
+                </ul>
+
+                <div class="revision-box">
+                    <h4>📝 Revision Key Points</h4>
+                    <ul>
+                        <li><strong>Hardware:</strong> Failure is the norm, not exception.</li>
+                        <li><strong>Network:</strong> Moving code to data vs data to code.</li>
+                        <li><strong>Integration:</strong> Data Silos and dirty data.</li>
+                        <li><strong>Security:</strong> Perimeter security is insufficient for clusters.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- Q3 -->
+        <article class="question-card" id="q3">
+            <div class="card-header">
+                <h3>3. HDFS Structure & Components</h3>
+                <span class="chevron">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="definition-box">
+                    <strong>HDFS (Hadoop Distributed File System):</strong> HDFS is a Java-based file system that provides scalable and reliable data storage. It is designed to span large clusters of commodity servers. It follows a <strong>Master-Slave architecture</strong> where one machine directs the operations and others perform the actual work.
+                </div>
+
+                <h4>HDFS Architecture Diagram</h4>
+                <div class="diagram-container">
+                    <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#00bcd4" />
+                            </marker>
+                        </defs>
+
+                        <!-- NameNode -->
+                        <rect x="220" y="20" width="160" height="60" rx="5" fill="#1a1a1a" stroke="#00bcd4" stroke-width="2" />
+                        <text x="300" y="45" fill="#fff" text-anchor="middle" font-weight="bold" font-family="sans-serif">NameNode (Master)</text>
+                        <text x="300" y="65" fill="#aaa" text-anchor="middle" font-size="10" font-family="sans-serif">Metadata / Namespace</text>
+
+                        <!-- Client -->
+                        <rect x="20" y="20" width="100" height="50" rx="5" fill="#333" stroke="#fff" />
+                        <text x="70" y="50" fill="#fff" text-anchor="middle">Client</text>
+                        <path d="M120 45 L210 45" stroke="#fff" stroke-dasharray="4" marker-end="url(#arrow)" />
+                        <text x="165" y="35" fill="#aaa" font-size="10" text-anchor="middle">1. Get Metadata</text>
+
+                        <!-- Cluster Box -->
+                        <rect x="50" y="150" width="500" height="130" fill="none" stroke="#444" stroke-dasharray="5,5" rx="10" />
+                        <text x="540" y="290" fill="#666" font-size="12">Cluster</text>
+
+                        <!-- DataNode 1 -->
+                        <rect x="80" y="180" width="100" height="80" rx="3" fill="#222" stroke="#ffb300" stroke-width="2" />
+                        <text x="130" y="200" fill="#fff" text-anchor="middle" font-size="12">DataNode 1</text>
+                        <rect x="90" y="210" width="20" height="20" fill="#444" stroke="#fff" /><text x="100" y="224" fill="white" font-size="8" text-anchor="middle">A</text>
+                        <rect x="120" y="210" width="20" height="20" fill="#444" stroke="#fff" /><text x="130" y="224" fill="white" font-size="8" text-anchor="middle">B</text>
+
+                        <!-- DataNode 2 -->
+                        <rect x="250" y="180" width="100" height="80" rx="3" fill="#222" stroke="#ffb300" stroke-width="2" />
+                        <text x="300" y="200" fill="#fff" text-anchor="middle" font-size="12">DataNode 2</text>
+                        <rect x="260" y="210" width="20" height="20" fill="#444" stroke="#fff" /><text x="270" y="224" fill="white" font-size="8" text-anchor="middle">A</text>
+                        <rect x="290" y="210" width="20" height="20" fill="#444" stroke="#fff" /><text x="300" y="224" fill="white" font-size="8" text-anchor="middle">C</text>
+
+                        <!-- DataNode 3 -->
+                        <rect x="420" y="180" width="100" height="80" rx="3" fill="#222" stroke="#ffb300" stroke-width="2" />
+                        <text x="470" y="200" fill="#fff" text-anchor="middle" font-size="12">DataNode 3</text>
+                        <rect x="430" y="210" width="20" height="20" fill="#444" stroke="#fff" /><text x="440" y="224" fill="white" font-size="8" text-anchor="middle">B</text>
+                        <rect x="460" y="210" width="20" height="20" fill="#444" stroke="#fff" /><text x="470" y="224" fill="white" font-size="8" text-anchor="middle">C</text>
+
+                        <!-- Connections -->
+                        <path d="M260 80 L130 180" stroke="#00bcd4" stroke-width="1" stroke-dasharray="2" />
+                        <path d="M300 80 L300 180" stroke="#00bcd4" stroke-width="1" stroke-dasharray="2" />
+                        <path d="M340 80 L470 180" stroke="#00bcd4" stroke-width="1" stroke-dasharray="2" />
+                        <text x="360" y="130" fill="#00bcd4" font-size="10">Heartbeats (3s)</text>
+                    </svg>
+                </div>
+
+                <h4>1. NameNode (The Master)</h4>
+                <p>The NameNode is the centerpiece of the file system. It does <strong>not</strong> store the actual file data. Instead, it stores the <strong>Metadata</strong> entirely in RAM for speed.</p>
+                <ul>
+                    <li><strong>Namespace Management:</strong> It holds the file tree (directories, filenames, permissions).</li>
+                    <li><strong>Block Mapping:</strong> It knows that "FileA.txt" is split into Block 1, Block 2, and Block 3, and that Block 1 is located on DataNodes X, Y, and Z.</li>
+                    <li><strong>Health Monitor:</strong> It receives "Heartbeats" (every 3 seconds) from DataNodes. If a node stops sending heartbeats for 10 minutes, the NameNode considers it dead and initiates replication of its blocks elsewhere.</li>
+                </ul>
+
+                <h4>2. DataNode (The Slave)</h4>
+                <p>These are the worker machines where the actual data resides. A DataNode stores blocks of data as files on its local hard drive (ext3/ext4).</p>
+                <ul>
+                    <li><strong>Read/Write:</strong> When a client wants to read data, the NameNode tells the client "Go to DataNode 1". The client then connects directly to the DataNode to stream data. This prevents the Master from becoming a bottleneck.</li>
+                    <li><strong>Block Reporting:</strong> Every hour, the DataNode sends a list of all blocks it possesses to the NameNode.</li>
+                </ul>
+
+                <h4>3. Secondary NameNode (The Helper)</h4>
+                <p><strong>Crucial Exam Point:</strong> The Secondary NameNode is NOT a backup/failover node. If the primary NameNode dies, the Secondary NameNode cannot immediately take over.</p>
+                <p><strong>Function:</strong> It performs "Checkpointing." It periodically merges the <em>Edit Log</em> (recent changes) with the <em>FsImage</em> (filesystem snapshot) to keep the file system image up to date and prevent logs from growing too huge.</p>
+
+                <h4>4. Blocks & Replication</h4>
+                <p>HDFS splits files into large blocks, typically <strong>128 MB</strong>.</p>
+                <ul>
+                    <li><strong>Why 128MB?</strong> To optimize for throughput. Large blocks minimize the time spent "seeking" the disk head, maximizing the time spent "streaming" data.</li>
+                    <li><strong>Replication:</strong> To ensure fault tolerance, every block is replicated 3 times by default.
+                        <ul>
+                            <li>Replica 1: Local Node.</li>
+                            <li>Replica 2: Different Rack (for Rack Awareness).</li>
+                            <li>Replica 3: Different Node on Same Rack.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Q4 -->
+        <article class="question-card" id="q4">
+            <div class="card-header">
+                <h3>4. Big Data Analytics & Predictive Analysis</h3>
+                <span class="chevron">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="definition-box">
+                    <strong>Big Data Analytics:</strong> The process of examining large and varied data sets to uncover hidden patterns, unknown correlations, market trends, customer preferences, and other useful information that can help organizations make more informed business decisions.
+                </div>
+
+                <h4>The Analytics Lifecycle</h4>
+                <p>Analytics is not just running a query; it's a maturity model organizations move through.</p>
+                <table class="exam-table">
+                    <tr>
+                        <th style="width:25%">Type</th>
+                        <th style="width:25%">Question</th>
+                        <th style="width:50%">Details</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Descriptive</strong></td>
+                        <td>What happened?</td>
+                        <td>Focuses on summarizing history. Uses basic math (Sum, Average). <em>Output:</em> Reports, Pie Charts, Dashboards.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diagnostic</strong></td>
+                        <td>Why did it happen?</td>
+                        <td>Focuses on root cause analysis. Uses drill-down techniques and correlations. <em>Example:</em> Why did sales drop in March?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Predictive</strong></td>
+                        <td>What will likely happen?</td>
+                        <td>Focuses on forecasting. Uses probability and statistical models. <em>Example:</em> Predicting stock prices or customer churn.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prescriptive</strong></td>
+                        <td>What should we do?</td>
+                        <td>Focuses on optimization. Suggests decision options. <em>Example:</em> Google Maps suggesting the best route to avoid traffic.</td>
+                    </tr>
+                </table>
+
+                <h4>Deep Dive: Predictive Analysis</h4>
+                <p>Predictive analytics accounts for the highest business value in modern data engineering. It combines historical data with statistical modeling.</p>
+                
+                <h5>Key Techniques:</h5>
+                <ul>
+                    <li><strong>Regression Analysis:</strong> Used to predict a continuous number. <em>Example:</em> Estimating the price of a house based on square footage, location, and age. (Linear Regression).</li>
+                    <li><strong>Classification:</strong> Used to predict a category (Yes/No). <em>Example:</em> Will this customer default on their loan? (Logistic Regression, Decision Trees).</li>
+                    <li><strong>Clustering:</strong> Grouping data without predefined labels. <em>Example:</em> Segmenting customers into "High Spenders," "Bargain Hunters," and "Window Shoppers" (K-Means Clustering).</li>
+                </ul>
+
+                <h5>The Process Flow:</h5>
+                <ol>
+                    <li><strong>Data Ingestion:</strong> Collecting raw history (e.g., 5 years of user logs).</li>
+                    <li><strong>Preprocessing:</strong> Cleaning data, handling missing values, and normalizing scales (e.g., scaling salary and age to 0-1).</li>
+                    <li><strong>Training:</strong> Feeding 70% of the data into an algorithm so it "learns" the patterns.</li>
+                    <li><strong>Testing:</strong> Using the remaining 30% to test if the model predicts correctly.</li>
+                    <li><strong>Deployment:</strong> Integrating the model into the live app to score new real-time data.</li>
+                </ol>
+            </div>
+        </article>
+
+        <!-- Q5 -->
+        <article class="question-card" id="q5">
+            <div class="card-header">
+                <h3>5. MapReduce & YARN</h3>
+                <span class="chevron">▼</span>
+            </div>
+            <div class="card-content">
+                <p>Hadoop architecture evolved significantly from version 1 to version 2. This question addresses the core processing engine (MapReduce) and the resource management layer (YARN).</p>
+
+                <h4>1. MapReduce (The Processing Paradigm)</h4>
+                <p>MapReduce is a programming model designed to process massive datasets in parallel. It abstracts the complexity of parallel computing (synchronization, data exchange) from the developer.</p>
+                <ul>
+                    <li><strong>The "Map" Phase:</strong> It takes a set of data and converts it into another set of data, where individual elements are broken down into tuples (Key/Value pairs). This phase runs in parallel across thousands of nodes.</li>
+                    <li><strong>The "Reduce" Phase:</strong> It takes the output from a map task as input and combines those data tuples into a smaller set of tuples. The reducer implies aggregation (Sum, Count, Average).</li>
+                    <li><strong>Data Locality:</strong> A core principle. MapReduce moves the <em>computation code</em> to the machine where the <em>data resides</em>, rather than moving petabytes of data across the network to a central processor.</li>
+                </ul>
+
+                <h4>2. YARN (The Operating System)</h4>
+                <p>In Hadoop 1.0, the "JobTracker" managed both resources and job scheduling. It became a bottleneck. <strong>YARN (Yet Another Resource Negotiator)</strong> was introduced in Hadoop 2.0 to split these responsibilities.</p>
+
+                <div class="diagram-container">
+                     <svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Resource Manager -->
+                        <rect x="180" y="10" width="140" height="50" rx="5" fill="#222" stroke="#f50057" stroke-width="2" />
+                        <text x="250" y="30" fill="#fff" text-anchor="middle" font-weight="bold" font-size="12">Resource Manager</text>
+                        <text x="250" y="45" fill="#aaa" text-anchor="middle" font-size="10">(Global Allocator)</text>
+
+                        <!-- Node Managers -->
+                        <rect x="20" y="120" width="120" height="100" fill="#111" stroke="#fff" />
+                        <text x="80" y="140" fill="#fff" text-anchor="middle" font-size="11">Node Manager 1</text>
+                        <rect x="190" y="120" width="120" height="100" fill="#111" stroke="#fff" />
+                        <text x="250" y="140" fill="#fff" text-anchor="middle" font-size="11">Node Manager 2</text>
+                        <rect x="360" y="120" width="120" height="100" fill="#111" stroke="#fff" />
+                        <text x="420" y="140" fill="#fff" text-anchor="middle" font-size="11">Node Manager 3</text>
+
+                        <!-- Containers -->
+                        <rect x="35" y="150" width="90" height="60" fill="#333" stroke="#00bcd4" stroke-dasharray="3" />
+                        <text x="80" y="180" fill="#00bcd4" text-anchor="middle" font-size="10">Container (Map)</text>
+
+                        <rect x="205" y="150" width="90" height="60" fill="#333" stroke="#ffb300" stroke-width="2" />
+                        <text x="250" y="180" fill="#ffb300" text-anchor="middle" font-size="10">App Master</text>
+
+                        <rect x="375" y="150" width="90" height="60" fill="#333" stroke="#00bcd4" stroke-dasharray="3" />
+                        <text x="420" y="180" fill="#00bcd4" text-anchor="middle" font-size="10">Container (Reduce)</text>
+                    </svg>
+                </div>
+
+                <h5>YARN Components:</h5>
+                <ul>
+                    <li><strong>Resource Manager (RM):</strong> The master daemon. It arbitrates resources (RAM/CPU) among all applications in the system. It has a <em>Scheduler</em> (which decides who gets resources) and an <em>Applications Manager</em> (which accepts job submissions).</li>
+                    <li><strong>Node Manager (NM):</strong> Runs on every slave machine. It launches containers and monitors their resource usage (CPU, Memory, Disk, Network) and reports it to the RM.</li>
+                    <li><strong>Application Master (AM):</strong> A framework-specific library (one per job). It negotiates resources from the RM and works with NMs to execute and monitor the tasks.</li>
+                    <li><strong>Container:</strong> The abstract unit of resources (e.g., 2GB RAM + 1 vCore) where a task actually runs.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Q6 -->
+        <article class="question-card" id="q6">
+            <div class="card-header">
+                <h3>6. MapReduce Word Count (Detailed)</h3>
+                <span class="chevron">▼</span>
+            </div>
+            <div class="card-content">
+                <p>The "Word Count" program is the "Hello World" of Big Data. It demonstrates the complete flow of data: Input -> Split -> Map -> Shuffle -> Reduce -> Output. In an exam, you must explain each phase clearly.</p>
+
+                <h4>Data Flow Simulation</h4>
+                <div class="diagram-container">
+                    <pre style="border:none; background:transparent; color: var(--text-main); text-align: left; font-size: 0.8rem;">
+Input File:
+"Dear Bear River"
+"Car Car River"
+"Dear Car Bear"
+
+[Phase 1: SPLITTING]
+Split 1: "Dear Bear River"
+Split 2: "Car Car River"
+Split 3: "Dear Car Bear"
+
+[Phase 2: MAPPING] (Runs in parallel on 3 nodes)
+Node 1 Output: (Dear,1), (Bear,1), (River,1)
+Node 2 Output: (Car,1), (Car,1), (River,1)
+Node 3 Output: (Dear,1), (Car,1), (Bear,1)
+
+[Phase 3: SHUFFLING & SORTING] (Network Intensive)
+The framework groups values by Key.
+Key: Bear  -> List: [1, 1]
+Key: Car   -> List: [1, 1, 1]
+Key: Dear  -> List: [1, 1]
+Key: River -> List: [1, 1]
+
+[Phase 4: REDUCING] (Summing the lists)
+(Bear, 2)
+(Car, 3)
+(Dear, 2)
+(River, 2)
+                    </pre>
+                </div>
+
+                <h4>Detailed Step-by-Step Mechanism</h4>
+                
+                <h5>Step 1: Input Splits</h5>
+                <p>The input file is huge (e.g., 500TB). HDFS divides it into blocks. MapReduce creates a logical "InputSplit" for each block. One Mapper instance is spawned for each split.</p>
+                
+                <h5>Step 2: Mapping</h5>
+                <p>The Mapper reads data line-by-line. It parses the line (removes punctuation, splits by space) and "Emits" a key-value pair: <code>&lt;Word, 1&gt;</code>.</p>
+                
+                <h5>Step 3: Combining (Optimization)</h5>
+                <p><strong>Optional but Critical:</strong> A "Combiner" runs locally on the map node. It does a "mini-reduce" before sending data over the network.
+                <br><em>Without Combiner:</em> Node 2 sends (Car, 1) and (Car, 1) across the network.
+                <br><em>With Combiner:</em> Node 2 sums them locally and sends (Car, 2). This saves massive network bandwidth.</p>
+                
+                <h5>Step 4: Partitioning, Shuffling & Sorting</h5>
+                <p>This is the physical movement of data. The <strong>Partitioner</strong> decides which Reducer gets which key (usually <code>Hash(Key) % NumReducers</code>). The system guarantees that when the Reducer starts, the keys are sorted.</p>
+                
+                <h5>Step 5: Reducing</h5>
+                <p>The Reducer receives a key and an <em>iterator</em> of values. It loops through the values, summing them up, and writes the final count to HDFS.</p>
+
+                <h4>Pseudo-Code</h4>
+                <pre>
+// MAP FUNCTION
+method map(key, line, context):
+    words = line.split(" ")
+    for w in words:
+        context.write(w, 1)
+
+// REDUCE FUNCTION
+method reduce(word, counts, context):
+    sum = 0
+    for count in counts:
+        sum += count
+    context.write(word, sum)
+<button class="copy-btn" onclick="navigator.clipboard.writeText(this.parentElement.innerText)">Copy</button></pre>
+            </div>
+        </article>
+
+        <!-- Q7 -->
+        <article class="question-card" id="q7">
+            <div class="card-header">
+                <h3>7. RDBMS vs Hadoop</h3>
+                <span class="chevron">▼</span>
+            </div>
+            <div class="card-content">
+                <p>This is a classic comparison question. RDBMS is built for OLTP (Transactions), while Hadoop is built for OLAP (Analytics). RDBMS prizes consistency; Hadoop prizes scalability.</p>
+                
+                <table class="exam-table">
+                    <tr>
+                        <th style="width: 20%">Feature</th>
+                        <th style="width: 40%">RDBMS (Oracle, MySQL)</th>
+                        <th style="width: 40%">Hadoop Ecosystem</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Structure</strong></td>
+                        <td><strong>Structured Only.</strong> You must define tables, columns, and types before inserting data.</td>
+                        <td><strong>Structured, Semi & Unstructured.</strong> Can store CSVs, JSON, Images, Logs, and Video.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Schema</strong></td>
+                        <td><strong>Schema on Write.</strong> Data is validated against schema during insertion. Ensures high integrity but slow ingestion.</td>
+                        <td><strong>Schema on Read.</strong> Data is dumped raw. Structure is applied only when a query is run. Fast ingestion, flexible.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scaling</strong></td>
+                        <td><strong>Vertical (Scale-up).</strong> To handle more load, you buy a bigger server. Expensive and has limits.</td>
+                        <td><strong>Horizontal (Scale-out).</strong> To handle more load, you add more cheap servers. Linear scalability.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Processing</strong></td>
+                        <td><strong>Interactive (Low Latency).</strong> Returns results in milliseconds. Good for single-row lookups.</td>
+                        <td><strong>Batch (High Throughput).</strong> Scans entire files. Takes minutes or hours. Good for massive aggregations.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Integrity</strong></td>
+                        <td><strong>ACID.</strong> Atomicity, Consistency, Isolation, Durability. Critical for banking.</td>
+                        <td><strong>BASE.</strong> Basically Available, Soft State, Eventual Consistency. Good for social media.</td>
+                    </tr>
+                </table>
+                <p><strong>Conclusion:</strong> They are complementary. Use RDBMS for the checkout page (Transactions). Use Hadoop to analyze 5 years of checkout history (Analytics).</p>
+            </div>
+        </article>
+
+        <!-- Q8 -->
+        <article class="question-card" id="q8">
+            <div class="card-header">
+                <h3>8. Hive & Architecture</h3>
+                <span class="chevron">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="definition-box">
+                    <strong>Apache Hive:</strong> Hive is a data warehouse infrastructure built on top of Hadoop. It allows users to write SQL-like queries (HiveQL) which are automatically translated into MapReduce jobs. It bridges the gap between SQL analysts and the complexity of Java MapReduce.
+                </div>
+
+                <h4>Why Hive?</h4>
+                <p>Facebook created Hive because writing Java MapReduce for every simple report (e.g., "Count users by country") was tedious and required software engineering skills. Hive allows analysts to use their existing SQL skills on Petabyte-scale data.</p>
+
+                <h4>Hive Architecture Diagram</h4>
+                <div class="diagram-container">
+                    <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- UI -->
+                        <rect x="10" y="20" width="80" height="40" fill="#333" stroke="#fff" />
+                        <text x="50" y="45" fill="#fff" text-anchor="middle" font-size="12">Web UI</text>
+                        <rect x="100" y="20" width="80" height="40" fill="#333" stroke="#fff" />
+                        <text x="140" y="45" fill="#fff" text-anchor="middle" font-size="12">CLI</text>
+
+                        <!-- Driver -->
+                        <rect x="50" y="100" width="100" height="150" rx="5" fill="#1a1a1a" stroke="#ffb300" stroke-width="2" />
+                        <text x="100" y="130" fill="#ffb300" text-anchor="middle" font-weight="bold">DRIVER</text>
+                        
+                        <!-- Compiler -->
+                        <rect x="60" y="150" width="80" height="30" fill="#333" stroke="#aaa" />
+                        <text x="100" y="170" fill="#fff" font-size="10" text-anchor="middle">Compiler</text>
+                        
+                        <!-- Optimizer -->
+                        <rect x="60" y="190" width="80" height="30" fill="#333" stroke="#aaa" />
+                        <text x="100" y="210" fill="#fff" font-size="10" text-anchor="middle">Optimizer</text>
+
+                        <!-- Metastore -->
+                        <rect x="250" y="120" width="100" height="50" rx="5" fill="#222" stroke="#f50057" stroke-width="2" />
+                        <text x="300" y="150" fill="#fff" text-anchor="middle" font-weight="bold">Metastore</text>
+
+                        <!-- Execution -->
+                        <rect x="250" y="220" width="120" height="40" rx="5" fill="#222" stroke="#00bcd4" stroke-width="2" />
+                        <text x="310" y="245" fill="#fff" text-anchor="middle" font-weight="bold">Hadoop (MR)</text>
+
+                        <!-- Links -->
+                        <line x1="95" y1="60" x2="95" y2="100" stroke="#fff" marker-end="url(#arrow)" />
+                        <line x1="150" y1="165" x2="250" y2="145" stroke="#aaa" stroke-dasharray="3" />
+                        <text x="200" y="145" fill="#aaa" font-size="9">Get Schema</text>
+                        <line x1="150" y1="200" x2="250" y2="240" stroke="#fff" marker-end="url(#arrow)" />
+                        <text x="200" y="230" fill="#aaa" font-size="9">Job Submission</text>
+                    </svg>
+                </div>
+
+                <h4>Workflow Execution Steps:</h4>
+                <ol>
+                    <li><strong>Query Submission:</strong> User submits <code>SELECT * FROM sales WHERE amount > 100</code> via CLI or JDBC.</li>
+                    <li><strong>Driver:</strong> Receives the query and creates a session handle. It passes the query to the Compiler.</li>
+                    <li><strong>Metastore Lookup:</strong> The Compiler asks the Metastore: "Does table 'sales' exist? Does column 'amount' exist? Where are the HDFS files located?"</li>
+                    <li><strong>Compilation:</strong> The Compiler parses the SQL and generates a Logical Plan (DAG). It performs semantic analysis.</li>
+                    <li><strong>Optimization:</strong> The Optimizer modifies the plan for efficiency (e.g., column pruning, predicate pushdown, map-side join selection). It produces the Physical Plan.</li>
+                    <li><strong>Execution Engine:</strong> The Execution Engine converts the Physical Plan into a series of MapReduce (or Tez/Spark) jobs and submits them to the YARN cluster.</li>
+                </ol>
+            </div>
+        </article>
+
+        <!-- Q9 -->
+<article class="question-card" id="q9">
+    <div class="card-header">
+        <h3>9. Hive Data Types</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <p>Hive provides a rich type system aligned with Java, supporting both primitive and complex data types. These types allow Hive to store semi-structured data (JSON, logs, nested attributes) without normalization. This flexibility makes Hive suitable for large-scale analytics on diverse datasets.</p>
+
+        <h4>1. Primitive Types</h4>
+        <p>Primitive types behave similarly to SQL and store atomic values.</p>
+
+        <ul>
+            <li><strong>Integer Types:</strong>  
+                TINYINT (1 byte), SMALLINT (2 bytes), INT (4 bytes), BIGINT (8 bytes).  
+                Useful for optimizing storage when tables contain billions of rows.
+            </li>
+
+            <li><strong>Floating Point:</strong>  
+                FLOAT (single precision), DOUBLE (double precision), DECIMAL (exact numeric).  
+                DECIMAL is used for monetary calculations to avoid rounding errors.
+            </li>
+
+            <li><strong>String Types:</strong>  
+                STRING (variable length), VARCHAR(n), CHAR(n).  
+                STRING is the most commonly used type for logs, text fields, and JSON fragments.
+            </li>
+
+            <li><strong>Date/Time:</strong>  
+                DATE (YYYY-MM-DD), TIMESTAMP (YYYY-MM-DD HH:MM:SS).  
+                Used for event-time analytics and time-based partitioning.
+            </li>
+
+            <li><strong>Others:</strong>  
+                BOOLEAN, BINARY.  
+                BINARY is used for byte arrays and encoded data.
+            </li>
+        </ul>
+
+        <h4>2. Complex Types (Collection Types)</h4>
+        <p>Complex types allow Hive to represent nested and semi-structured data directly, reducing the need for normalization. They support arrays, objects, and key-value structures.</p>
+
+        <h5>A. ARRAY</h5>
+        <p>An ordered list of elements of the same type.</p>
+        <ul>
+            <li><strong>Use Case:</strong> Storing multiple phone numbers or tags.</li>
+            <li><strong>Syntax:</strong> <code>phones ARRAY&lt;STRING&gt;</code></li>
+            <li><strong>Example:</strong> <code>['111-222','333-444']</code></li>
+            <li><strong>Query:</strong> <code>SELECT phones[0] FROM users;</code></li>
+        </ul>
+
+        <h5>B. MAP</h5>
+        <p>An unordered set of key-value pairs.</p>
+        <ul>
+            <li><strong>Use Case:</strong> Product specifications, metadata fields, dynamic attributes.</li>
+            <li><strong>Syntax:</strong> <code>specs MAP&lt;STRING, STRING&gt;</code></li>
+            <li><strong>Example:</strong> <code>{'color':'blue','size':'M'}</code></li>
+            <li><strong>Query:</strong> <code>SELECT specs['color'] FROM products;</code></li>
+        </ul>
+
+        <h5>C. STRUCT</h5>
+        <p>A record with named fields similar to a JSON object or Java class.</p>
+        <ul>
+            <li><strong>Use Case:</strong> Nested objects like address or profile.</li>
+            <li><strong>Syntax:</strong> <code>address STRUCT&lt;street:STRING, zip:INT&gt;</code></li>
+            <li><strong>Example:</strong> <code>{street:'Park Road', zip:440001}</code></li>
+            <li><strong>Query:</strong> <code>SELECT address.zip FROM users;</code></li>
+        </ul>
+
+        <h4>ASCII Example of Complex Types</h4>
+        <pre>
+User Record:
+{
+  "name": "Aman",
+  "phones": ["123","456"],
+  "specs": {"height":"5.9","city":"Delhi"},
+  "address": {"street":"MG Road","zip":500001}
+}
+        </pre>
+
+    </div>
+</article>
+
+
+
+
+<!-- Q10 -->
+<article class="question-card" id="q10">
+    <div class="card-header">
+        <h3>10. Pig & Data Types</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <div class="definition-box">
+            <strong>Apache Pig:</strong> Pig is a high-level data processing platform built on Hadoop. Its language, Pig Latin, allows developers to write dataflow scripts for large-scale ETL, log processing, and analytics. Pig was originally developed by Yahoo to simplify MapReduce programming.
+        </div>
+
+        <h4>Why Pig? (Dataflow Approach)</h4>
+        <p>Unlike Hive (declarative SQL), Pig is procedural, giving programmers control over the step-by-step execution. It is highly flexible for messy, unstructured, or semi-structured data.</p>
+
+        <ul>
+            <li><strong>Procedural Nature:</strong> Pig scripts define how data flows: LOAD → FILTER → GROUP → PROCESS → STORE.</li>
+            <li><strong>Conciseness:</strong> Short Pig scripts replace long MapReduce programs.</li>
+            <li><strong>Automatic Optimization:</strong> Pig optimizer rearranges operations (e.g., moving filters early) to reduce data size before execution.</li>
+            <li><strong>Handles Unstructured Data:</strong> Pig accepts inconsistent records, missing fields, and irregular formats gracefully.</li>
+        </ul>
+
+        <h4>Pig Data Model</h4>
+        <p>Pig provides a nested and flexible data model that supports iteration, grouping, and aggregation at multiple levels.</p>
+
+        <ul>
+            <li><strong>Atom:</strong> Single atomic value (int, long, chararray).  
+                Example: <code>'Alice'</code>, <code>25</code>.
+            </li>
+
+            <li><strong>Tuple:</strong> Ordered list of fields (like a row).  
+                Example: <code>('Alice', 25, 'Delhi')</code>.
+            </li>
+
+            <li><strong>Bag:</strong> Unordered collection of tuples. It may contain duplicates and can be nested.  
+                Example: <code>{('A',10),('B',20)}</code>.  
+                Bags correspond to datasets produced after GROUP operations.
+            </li>
+
+            <li><strong>Map:</strong> Key-value pairs, where keys must be <code>chararray</code>.  
+                Example: <code>['name'#'Alice','age'#'25']</code>.
+            </li>
+        </ul>
+
+        <h4>ASCII Visualization of Pig Data Model</h4>
+        <pre>
+Bag
+{
+   ('Alice', 25)
+   ('Bob', 30)
+   ('Bob', 30)
+}
+
+Tuple: ('Alice',25)
+Atom:  'Alice'
+Map:   ['name'#'Alice']
+        </pre>
+
+    </div>
+</article>
+
+     <!-- Q11 -->
+<article class="question-card" id="q11">
+    <div class="card-header">
+        <h3>11. ETL Processing in Pig</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <p>Pig is widely used in the Hadoop ecosystem as an ETL (Extract, Transform, Load) tool. It uses Pig Latin, a high-level scripting language designed for large-scale data processing. Pig operates on HDFS data, performs transformations, and writes the results back to HDFS or other systems. Due to its dataflow nature, Pig is easy to debug and suitable for complex pipelines.</p>
+
+        <h4>The ETL Lifecycle Example</h4>
+        <p><strong>Scenario:</strong> A raw <code>users.csv</code> file contains messy user details. We want to filter adults (age ≥ 18), extract their names and cities, and compute how many users exist per city.</p>
+
+        <h5>Step 1: Extract (LOAD)</h5>
+        <p>Data is loaded from HDFS using <strong>Schema on Read</strong>. Pig defines the structure at loading time.</p>
+        <pre>
+raw_users = LOAD 'hdfs://data/users.csv' USING PigStorage(',')
+            AS (id:int, name:chararray, age:int, city:chararray);
+        </pre>
+
+        <h5>Step 2: Transform (FILTER, GROUP, FOREACH)</h5>
+        <p>Pig applies transformations in stages, forming a logical pipeline.</p>
+        <pre>
+-- Filter adults
+adults = FILTER raw_users BY age >= 18;
+
+-- Group adults by city
+grouped_by_city = GROUP adults BY city;
+
+-- Aggregate within each group
+city_stats = FOREACH grouped_by_city GENERATE 
+             group AS city, 
+             COUNT(adults) AS user_count;
+        </pre>
+
+        <h5>Step 3: Load (STORE)</h5>
+        <p>Pig uses <strong>Lazy Evaluation</strong>—meaning no operation runs until STORE is executed. This lets Pig optimize the entire workflow before MapReduce starts.</p>
+        <pre>
+STORE city_stats INTO 'hdfs://output/city_stats_result';
+        </pre>
+
+        <h4>Key Concepts in Pig ETL</h4>
+        <ul>
+            <li><strong>Lazy Evaluation:</strong> Pig builds an execution plan first and optimizes it before triggering MapReduce.</li>
+            <li><strong>UDFs (User Defined Functions):</strong> Developers can write custom logic in Java or Python when built-in functions are insufficient.</li>
+            <li><strong>Dataflow Model:</strong> Unlike SQL’s declarative nature, Pig scripts form a clear series of steps, making complex ETL pipelines easy to understand and debug.</li>
+        </ul>
+
+        <h4>ASCII Illustration: Pig Dataflow</h4>
+        <pre>
+   LOAD --> FILTER --> GROUP --> FOREACH --> STORE
+        </pre>
+
+    </div>
+</article>
+
+
+
+
+<!-- Q12 -->
+<article class="question-card" id="q12">
+    <div class="card-header">
+        <h3>12. Hive Metastore & I/O Classes</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <h4>Hive Metastore</h4>
+        <p>The Hive Metastore is the metadata repository of Hive. It stores table definitions, schema details, HDFS locations, partitions, column types, and SerDe information. It does not store actual data; it only maintains metadata required for query planning and execution. Hive depends heavily on the Metastore for resolving table structure.</p>
+
+        <h5>Deployment Modes</h5>
+        <ol>
+            <li><strong>Embedded Metastore:</strong> Uses an internal Derby database. Only one process can connect at a time. Suitable for development and experimentation.</li>
+
+            <li><strong>Local Metastore:</strong> Runs inside the Hive process but stores metadata in an external database such as MySQL or Postgres. Allows multi-session usage.</li>
+
+            <li><strong>Remote Metastore:</strong> Runs as a separate service. Hive communicates with it using Thrift. Multiple clients, clusters, and applications can safely share the Metastore simultaneously. This is the standard production configuration.</li>
+        </ol>
+
+        <h4>Hive I/O Architecture (SerDe System)</h4>
+        <p>Hive must convert raw HDFS bytes into structured table rows. This process involves three components: FileFormat, SerDe, and Execution Engine.</p>
+
+        <h5>1. FileFormat (InputFormat / OutputFormat)</h5>
+        <p>Responsible for splitting files and reading/writing raw data.</p>
+        <ul>
+            <li><strong>InputFormat:</strong> Defines how files are split and how records are read. For example, <code>TextInputFormat</code> reads line-by-line.</li>
+            <li><strong>OutputFormat:</strong> Defines how processed records are written back to HDFS.</li>
+        </ul>
+
+        <h5>2. SerDe (Serializer / Deserializer)</h5>
+        <p>The SerDe translates between raw text/binary and Hive’s internal row objects.</p>
+
+        <ul>
+            <li><strong>Deserializer:</strong> Converts raw InputFormat records into Java objects (rows) that Hive queries can process.</li>
+            <li><strong>Serializer:</strong> Converts processed Java objects back into output format for storage.</li>
+        </ul>
+
+        <p><strong>Example:</strong> <code>JsonSerDe</code> allows Hive to read JSON data directly. A record like <code>{"id":1,"name":"Ali"}</code> is automatically converted to columns during SELECT queries.</p>
+
+        <h4>ASCII Overview of Hive I/O Flow</h4>
+        <pre>
+  HDFS File --> InputFormat --> Deserializer --> Hive Engine
+                                            |
+                                Serializer <-- OutputFormat <-- Results
+        </pre>
+
+    </div>
+</article>
+
+    <!-- Q13 -->
+<article class="question-card" id="q13">
+    <div class="card-header">
+        <h3>13. Hive Queries (Joins)</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <p>Hive supports SQL-like joins but internally executes them through MapReduce jobs. Hive is optimized for large datasets, not real-time transactions. It supports only <strong>Equi-Joins</strong>, meaning join conditions must use equality (<code>=</code>). For all joins, data from tables is shuffled and distributed across mappers and reducers.</p>
+
+        <p><em>Assumption:</em> Two tables: <code>Customers(id, name)</code> and <code>Orders(oid, cid, amount)</code>.</p>
+
+        <h5>1. Inner Join</h5>
+        <pre>SELECT c.name, o.amount 
+FROM Customers c 
+JOIN Orders o 
+ON c.id = o.cid;
+        </pre>
+        <p>Returns only rows that have matching values in both tables. Unmatched rows from either table are removed.</p>
+
+        <h5>2. Left Outer Join</h5>
+        <pre>SELECT c.name, o.amount 
+FROM Customers c 
+LEFT OUTER JOIN Orders o 
+ON c.id = o.cid;
+        </pre>
+        <p>Returns all records from the left table (Customers). If a customer has no order, the order fields display <code>NULL</code>. Useful to find “customers with zero orders.”</p>
+
+        <h5>3. Right Outer Join</h5>
+        <pre>SELECT c.name, o.amount 
+FROM Customers c 
+RIGHT OUTER JOIN Orders o 
+ON c.id = o.cid;
+        </pre>
+        <p>Returns all records from the right table (Orders). If an order references an invalid customer ID, customer details become <code>NULL</code>.</p>
+
+        <h5>4. Full Outer Join</h5>
+        <pre>SELECT c.name, o.amount 
+FROM Customers c 
+FULL OUTER JOIN Orders o 
+ON c.id = o.cid;
+        </pre>
+        <p>Includes all rows from both tables. Rows without matches on either side appear with <code>NULL</code> values.</p>
+
+        <h5>ASCII Join Visualization</h5>
+        <pre>
+Customers:               Orders:
+ id  name                oid  cid  amount
+ 1   John                 10   1     200
+ 2   Maria                11   3     350
+ 3   Rahul                12   3     150
+
+Inner Join   -> Only cid=1 and cid=3 match.
+Left Join    -> All customers; missing orders = NULL.
+Full Join    -> Everything from both tables.
+        </pre>
+
+        <h5>Optimization: Map-Side Join</h5>
+        <p>Used when joining a huge table with a small one. In normal joins, data is shuffled to Reducers, which is slow. In a Map-Side Join, the smaller table is loaded into memory (Distributed Cache) on every Mapper. The Mapper performs the join locally, eliminating the Reduce phase entirely. This results in significantly faster execution.</p>
+
+    </div>
+</article>
+
+
+<!-- Q14 -->
+<article class="question-card" id="q14">
+    <div class="card-header">
+        <h3>14. NoSQL & Characteristics</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <div class="definition-box">
+            <strong>NoSQL (Not Only SQL):</strong> A category of distributed, non-relational databases designed for large-scale, high-velocity, and flexible data storage. NoSQL systems emerged to overcome the limitations of traditional RDBMS in web-scale applications such as social media, IoT, and large content platforms.
+        </div>
+
+        <h4>Key Characteristics</h4>
+        <ul>
+            <li><strong>Schema-less (Dynamic Schema):</strong> NoSQL allows storing records with varying structures. New fields can be added without altering existing data or performing migrations. This supports rapid development and evolving applications.</li>
+
+            <li><strong>Horizontal Scaling (Sharding):</strong> Instead of upgrading a single machine (vertical scaling), NoSQL distributes data across multiple servers. It partitions datasets automatically, enabling unlimited scale-out with commodity hardware.</li>
+
+            <li><strong>Replication:</strong> NoSQL databases maintain multiple copies of data across nodes for fault tolerance and high availability. Even if several nodes fail, the system continues operating.</li>
+
+            <li><strong>BASE Model:</strong> NoSQL uses BASE (Basically Available, Soft State, Eventual Consistency) instead of ACID. This allows systems to remain highly available during high traffic and distributed operations.</li>
+        </ul>
+
+        <h4>The 4 Types of NoSQL</h4>
+        <ol>
+            <li><strong>Key-Value Stores (Redis, DynamoDB):</strong> Store data in key–value pairs. Highly performant for caching, session management, and real-time lookups.</li>
+
+            <li><strong>Document Stores (MongoDB, CouchDB):</strong> Store data as JSON/XML documents with nested structures. Ideal for content management, catalogs, and applications requiring flexibility.</li>
+
+            <li><strong>Column-Family Stores (Cassandra, HBase):</strong> Use column-oriented storage optimized for fast writes and large sparse datasets. Suitable for logs, telemetry, and time-series data.</li>
+
+            <li><strong>Graph Databases (Neo4j):</strong> Store data as nodes and edges. Efficient for relationship-heavy use-cases such as social networks, fraud detection, and recommendation engines.</li>
+        </ol>
+
+        <h4>ASCII Overview of NoSQL Types</h4>
+        <pre>
+Key-Value:     user123 -> "data blob"
+
+Document:      { "name": "Amit", "skills": ["Java","SQL"] }
+
+Column-Family: rowkey:101
+               col1:value1, col2:value2
+
+Graph:         (A)---likes--->(B)
+        </pre>
+
+    </div>
+</article>
+
+
+        <!-- Q15 -->
+<article class="question-card" id="q15">
+    <div class="card-header">
+        <h3>15. NoSQL vs RDBMS</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <p>NoSQL and RDBMS are two different approaches to data management. RDBMS focuses on structured, transactional, and relational workloads, whereas NoSQL is designed for large-scale, distributed, high-speed applications with flexible schemas. This comparison highlights key architectural, operational, and performance differences.</p>
+
+        <table class="exam-table">
+            <tr>
+                <th style="width:20%">Feature</th>
+                <th style="width:40%">RDBMS (SQL)</th>
+                <th style="width:40%">NoSQL</th>
+            </tr>
+
+            <tr>
+                <td><strong>Schema</strong></td>
+                <td><strong>Rigid.</strong> Requires predefined schema. Altering structure needs migrations, causing downtime.</td>
+                <td><strong>Flexible.</strong> Schema evolves effortlessly. Each document/record can have different fields.</td>
+            </tr>
+
+            <tr>
+                <td><strong>Scaling</strong></td>
+                <td><strong>Vertical.</strong> Scaling by increasing CPU/RAM of the same machine. Expensive and limited.</td>
+                <td><strong>Horizontal.</strong> Scaling by adding more commodity nodes, enabling near-infinite expansion.</td>
+            </tr>
+
+            <tr>
+                <td><strong>Consistency</strong></td>
+                <td><strong>Strong (ACID).</strong> Guarantees correctness and reliability. Used for financial systems.</td>
+                <td><strong>Eventual (BASE).</strong> Prioritizes availability and speed under distributed loads.</td>
+            </tr>
+
+            <tr>
+                <td><strong>Joins</strong></td>
+                <td><strong>Complex JOINs supported.</strong> Relationships maintained using normalization.</td>
+                <td><strong>No JOINs.</strong> Data is denormalized and embedded to improve read performance.</td>
+            </tr>
+
+            <tr>
+                <td><strong>Transaction</strong></td>
+                <td><strong>Multi-row transactions.</strong> Guarantees atomic updates across multiple tables.</td>
+                <td><strong>Limited or single-document.</strong> Many NoSQL systems avoid cross-record transactions.</td>
+            </tr>
+        </table>
+
+        <p><strong>Summary:</strong> RDBMS is suitable for banking, ERP, and systems requiring correctness. NoSQL supports large-scale, distributed systems such as social networks, IoT platforms, and high-velocity applications.</p>
+
+    </div>
+</article>
+
+
+<!-- Q16 -->
+<article class="question-card" id="q16">
+    <div class="card-header">
+        <h3>16. Why NoSQL for Big Data?</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <p>NoSQL databases were adopted by Google, Amazon, Facebook, and other big-data companies because traditional RDBMS could not meet their scalability, flexibility, and performance requirements. Big Data is defined by Volume, Variety, and Velocity—areas where NoSQL excels. The following reasons explain this shift.</p>
+
+        <h4>1. The Scale of Data (Volume)</h4>
+        <p>RDBMS performs well up to a limited size. Beyond a few terabytes, scaling becomes extremely complex. Manual sharding in SQL breaks JOINs, foreign keys, and ACID guarantees. NoSQL systems are built with automatic horizontal scaling, enabling storage of petabytes across thousands of servers without manual effort.</p>
+
+        <h4>ASCII: RDBMS vs NoSQL Volume Handling</h4>
+        <pre>
+RDBMS:   One big server ---> Upgrade ---> Upgrade (limit reached)
+NoSQL:   Many small servers ---> Add more ---> Infinite scale
+        </pre>
+
+        <h4>2. The Complexity of Data (Variety)</h4>
+        <p>Modern applications generate unstructured and semi-structured data such as JSON logs, sensor data, user activity streams, social media feeds, and multimedia. RDBMS requires strict tables and rows, making it unsuitable for evolving formats. NoSQL document databases store complex nested objects naturally without normalization or expensive JOINs.</p>
+
+        <h4>ASCII: Structured vs Unstructured</h4>
+        <pre>
+RDBMS expects:
+   id | name | age | salary
+
+NoSQL stores:
+   { "user": { "name": "John", "likes": ["music", "gaming"], 
+               "devices": [{...},{...}] } }
+        </pre>
+
+        <h4>3. The Speed of Development (Agility)</h4>
+        <p>Startups and modern enterprises iterate quickly, changing schemas frequently. RDBMS schema updates (ALTER TABLE) on large systems can lock tables and cause hours of downtime. NoSQL supports dynamic schemas, allowing developers to add new fields instantly without coordination, enabling rapid release cycles.</p>
+
+        <h4>Additional Drivers</h4>
+        <ul>
+            <li><strong>High Throughput:</strong> NoSQL handles millions of reads/writes per second.</li>
+            <li><strong>Distributed Architecture:</strong> Built for multi-region deployments.</li>
+            <li><strong>Fault Tolerance:</strong> Automatic replication and recovery across nodes.</li>
+            <li><strong>Low Cost:</strong> Runs on commodity hardware and open-source ecosystems.</li>
+        </ul>
+
+    </div>
+</article>
+
+
+      <!-- Q17 -->
+<article class="question-card" id="q17">
+    <div class="card-header">
+        <h3>17. NoSQL Business Drivers</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <p>NoSQL databases emerged due to modern business requirements that traditional relational databases (RDBMS) cannot handle efficiently. These drivers include scalability, performance, global user demands, flexible data formats, and lower operational cost. NoSQL systems provide schema flexibility, high write throughput, and fault tolerance, making them suitable for large-scale cloud and web applications.</p>
+
+        <h4>1. High Availability (The Amazon Driver)</h4>
+        <p>For e-commerce platforms, downtime directly leads to revenue loss. Traditional RDBMS rely on master–slave architecture. If the master fails, the system becomes unavailable. Amazon’s DynamoDB was built to remain operational even if multiple nodes fail. It favors partition tolerance and availability over strict consistency, ensuring the system continues to accept writes and later reconciles conflicts.</p>
+
+        <h4>ASCII Illustration of Availability</h4>
+        <pre>
+   Node A (Down)
+        X
+   Node B --------> Still accepts writes
+   System remains available
+        </pre>
+
+        <h4>2. Massive Write Throughput (The IoT / Social Media Driver)</h4>
+        <p>Modern applications like Facebook, Twitter, and IoT networks generate millions of writes per second. RDBMS suffer from lock contention, limited throughput, and strict ACID constraints. NoSQL systems like Cassandra and DynamoDB use log-structured storage, eventual consistency, and distributed writes, enabling extremely high ingestion rates without performance drops.</p>
+
+        <h4>3. Global Distribution</h4>
+        <p>Users are worldwide, and accessing a database located on a distant continent results in high latency. NoSQL databases support multi-region replication, placing replicas near users. This reduces response time and enables globally distributed reads and writes. Systems like Cassandra use peer-to-peer architecture, avoiding single-region bottlenecks.</p>
+
+        <h4>ASCII Global Distribution</h4>
+        <pre>
+   USA  ---- Replication ----  Europe ---- Replication ---- India
+       <--- Low-latency access for local users --->
+        </pre>
+
+        <h4>4. Cost Reduction</h4>
+        <p>Traditional enterprise databases like Oracle or SQL Server require expensive licenses and high-end hardware. NoSQL solutions such as MongoDB, Cassandra, and CouchDB are open source and run on commodity hardware. This significantly reduces total cost of ownership (TCO) while still providing scalability and performance.</p>
+
+        <h4>Summary</h4>
+        <p>NoSQL adoption is driven by the need for elastic scalability, high availability, fast writes, global distribution, flexible schemas, and cost efficiency—requirements that traditional relational databases were not designed to meet.</p>
+
+    </div>
+</article>
+
+
+<!-- Q18 -->
+<article class="question-card" id="q18">
+    <div class="card-header">
+        <h3>18. CAP Theorem</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <div class="definition-box">
+            <strong>CAP Theorem (Brewer's Theorem):</strong> In a distributed system, it is impossible to guarantee all three properties simultaneously: Consistency, Availability, and Partition Tolerance. A system can provide at most two out of the three at any given time.
+        </div>
+
+        <h4>The Three Guarantees</h4>
+        <ul>
+            <li><strong>Consistency (C):</strong> Every read returns the most recent write. All nodes show identical data at the same moment. Similar to ACID consistency in RDBMS.</li>
+            <li><strong>Availability (A):</strong> Every request receives a valid (non-error) response, even if some nodes fail. The system must remain operational.</li>
+            <li><strong>Partition Tolerance (P):</strong> The system continues functioning even if communication failures occur between nodes (network partition).</li>
+        </ul>
+
+        <h4>ASCII CAP Triangle</h4>
+        <pre>
+        Consistency (C)
+             / \
+            /   \
+           /     \
+       (CP)     (CA)
+         /         \
+        /           \
+ Availability (A)--Partition (P)
+        </pre>
+
+        <h4>The Proof (Why you must choose)</h4>
+        <p>In a distributed system with multiple servers, network failure (partition) is unavoidable. Once a partition occurs, the system must select between consistency or availability. Partition tolerance cannot be sacrificed because real networks always experience dropped or delayed messages.</p>
+
+        <h5>Scenario Example</h5>
+        <p>User writes <strong>X = 10</strong> to Server A. Due to a network partition, Server B still has <strong>X = 5</strong>.</p>
+
+        <ul>
+            <li><strong>Choosing CP (Consistency + Partition Tolerance):</strong>  
+                Server B detects that it might have stale data. It blocks reads/writes until it reconnects to Server A.  
+                System stays consistent, but becomes unavailable.  
+                <em>Examples: MongoDB (majority mode), HBase, BigTable, banking systems.</em>
+            </li>
+
+            <li><strong>Choosing AP (Availability + Partition Tolerance):</strong>  
+                Server B continues serving users with older value X = 5.  
+                System stays available, but consistency is temporarily lost.  
+                <em>Examples: Cassandra, DynamoDB, CouchDB, social media systems.</em>
+            </li>
+        </ul>
+
+        <h4>ASCII Understanding of Partition</h4>
+        <pre>
+   Server A     X=10
+     |
+   (Network Cut)
+     |
+   Server B     X=5
+
+   Must choose:
+   - Serve (Availability)  -> inconsistent
+   - Block (Consistency)   -> unavailable
+        </pre>
+
+        <p>Thus, CAP theorem guides database design choices, especially in NoSQL systems, where trade-offs depend on business requirements such as financial accuracy (CP) or global availability (AP).</p>
+
+    </div>
+</article>
+
+       <!-- Q19 -->
+<article class="question-card" id="q19">
+    <div class="card-header">
+        <h3>19. Sharding</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <div class="definition-box">
+            <strong>Sharding:</strong> Sharding is a horizontal partitioning technique where a large logical dataset is split into multiple smaller partitions called “shards.” Each shard is stored on a different physical node, allowing the system to scale by distributing storage and workload. Sharding improves performance, availability, and scalability in large distributed databases.
+        </div>
+
+        <h4>Why Shard?</h4>
+        <p>As databases grow to very large sizes (terabytes or petabytes), a single server is unable to handle the required CPU, RAM, and I/O load. Sharding divides the data into multiple smaller chunks so that each node handles only a portion of the workload. This enables linear horizontal scaling, reduces query latency, and avoids storage bottlenecks.</p>
+
+        <h4>ASCII Illustration of Sharding</h4>
+        <pre>
+   +------------------ Large Database (10 TB) ------------------+
+   |    User Data (A-Z)                                         |
+   +------------------------------------------------------------+
+                    |
+                    |  Sharding
+                    v
+   +---------+   +---------+   +---------+
+   | Shard 1 |   | Shard 2 |   | Shard 3 |
+   |  A - G  |   |  H - N  |   |  O - Z  |
+   +---------+   +---------+   +---------+
+        </pre>
+
+        <h4>Sharding Strategies</h4>
+
+        <h5>1. Range Based Sharding</h5>
+        <p>Data is divided based on ordered ranges of a shard key. Each shard stores a continuous segment of the data.</p>
+
+        <ul>
+            <li><em>Example:</em> A–G → Shard 1, H–N → Shard 2, O–Z → Shard 3.</li>
+            <li><em>Pros:</em> Efficient for range queries such as “find all users between IDs 2000–4000” or alphabetical searches.</li>
+            <li><em>Cons:</em> <strong>Hotspots:</strong> If most data falls into a single range, one shard becomes overloaded while others stay idle.</li>
+        </ul>
+
+        <h5>2. ASCII Diagram: Range Sharding Hotspot</h5>
+        <pre>
+   A-G   H-N   O-Z
+   |     |     |
+   v     v     v
+ [S1]  [S2]  [S3]
+        ^
+        |
+   90% of traffic falls here
+        </pre>
+
+        <h5>2. Hash Based Sharding</h5>
+        <p>Uses a hash function on the shard key to determine which shard stores the data.</p>
+
+        <p><code>Shard_ID = Hash(Key) % Total_Shards</code></p>
+
+        <ul>
+            <li><em>Example:</em> Hash(UserID 101) → Shard 1; Hash(UserID 102) → Shard 2.</li>
+            <li><em>Pros:</em> <strong>Uniform distribution.</strong> Prevents hotspots by spreading data randomly but evenly across shards.</li>
+            <li><em>Cons:</em> <strong>Scatter/Gather problem.</strong> Range queries require querying all shards and merging results, increasing latency.</li>
+        </ul>
+
+        <h5>ASCII: Hash Sharding Distribution</h5>
+        <pre>
+UserID ---> Hash() ---> Mod 3 ---> Shard
+   101        9           0        S1
+   102        14          2        S3
+   103        5           2        S3
+   104        7           1        S2
+        </pre>
+
+        <h4>Key Components</h4>
+        <ul>
+            <li><strong>Shard Key:</strong> Attribute used to determine how data is split across shards. A good shard key ensures even distribution and avoids hotspots. Examples: UserID, OrderID.</li>
+
+            <li><strong>Router (e.g., Mongos):</strong> A routing service that receives client queries and forwards them to the correct shard based on the shard key. It hides the complexity of distribution from the application.</li>
+
+            <li><strong>Config Server:</strong> Stores metadata about shard locations, ranges, and cluster structure.</li>
+        </ul>
+
+        <h4>Applications of Sharding</h4>
+        <ul>
+            <li>Large-scale web applications (social networks, e-commerce platforms)</li>
+            <li>Distributed databases like MongoDB, Cassandra, and HBase</li>
+            <li>High-traffic workloads requiring parallelism and low latency</li>
+            <li>Systems with unpredictable data growth needing horizontal scalability</li>
+        </ul>
+
+    </div>
+</article>
+
+
+      <!-- Q20 -->
+<article class="question-card" id="q20">
+    <div class="card-header">
+        <h3>20. Clustering in Social Networks</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <p>Clustering in social networks refers to identifying groups of users who are more densely connected to each other than to the rest of the network. Social networks are represented as graphs where nodes denote users and edges denote relationships. Clustering helps detect communities, interest groups, and behavioural patterns. It is based on the idea that real-world networks naturally form tightly connected subgraphs.</p>
+
+        <h4>The Concept of Homophily</h4>
+        <p>Homophily is the principle that similar individuals tend to connect with each other. It explains why communities form in social networks. People of similar age, profession, interests, or geographical region create higher linkage among themselves. This phenomenon is widely observed in friendship networks, workplace groups, and social circles.</p>
+
+        <h4>ASCII Illustration of Homophily</h4>
+        <pre>
+   (Students Group)          (Developers Group)
+       A --- B --- C            X --- Y
+        \    |    /              \   |
+             D                     Z
+        </pre>
+
+        <p>Nodes A, B, C, D form a cluster due to similarity; X, Y, Z form another.</p>
+
+        <h4>Clustering Coefficient (CC)</h4>
+        <p>The clustering coefficient measures how strongly connected the neighbors of a node are. It represents the likelihood that two friends of a user are also friends with each other. A higher CC indicates a tightly knit local community. It is an important metric for analyzing local structure, detecting communities, and understanding network cohesiveness.</p>
+
+        <ul>
+            <li><strong>Formula:</strong> <code>CC = (2 * Actual Links between neighbors) / (k * (k - 1))</code>, where k is the number of neighbors.</li>
+            <li><strong>Triadic Closure:</strong> If A is connected to B and C, then B and C have a high chance of forming a link, thus completing a triangle.</li>
+        </ul>
+
+        <h4>ASCII Example of Triadic Closure</h4>
+        <pre>
+       A
+      / \
+     B   C
+     (B and C likely to connect)
+        </pre>
+
+        <h4>Algorithms for Community Detection</h4>
+        <ul>
+            <li><strong>Girvan–Newman Algorithm:</strong> This algorithm detects communities by removing edges with high betweenness centrality. These edges act as bridges connecting different communities. Once such bridges are removed, the network naturally splits into tightly connected groups.</li>
+
+            <li><strong>Label Propagation:</strong> Each node adopts the label of the majority of its neighbors. Over iterations, stable communities emerge.</li>
+
+            <li><strong>Louvain Method:</strong> A modularity-based approach that merges nodes into modules in multiple phases to form large, meaningful communities efficiently.</li>
+        </ul>
+
+        <h4>Applications</h4>
+        <ul>
+            <li><strong>Targeted Marketing:</strong> Advertisers target groups (clusters) based on shared interests, such as gamers, fitness enthusiasts or travelers.</li>
+            <li><strong>Recommendation Systems:</strong> Users receive recommendations based on purchasing or viewing patterns of their cluster members.</li>
+            <li><strong>Fraud Detection:</strong> Observing abnormal clusters helps identify fake accounts or bot groups.</li>
+            <li><strong>Social Behavior Analysis:</strong> Helps understand group formation, information spread and community evolution.</li>
+        </ul>
+
+    </div>
+</article>
+
+       <!-- Q21 -->
+<article class="question-card" id="q21">
+    <div class="card-header">
+        <h3>21. PageRank Algorithm</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <div class="definition-box">
+            <strong>PageRank:</strong> PageRank is a link-analysis algorithm proposed by Larry Page and Sergey Brin to measure the importance of web pages. It assigns a numerical weight to each page based on incoming links. Pages receiving links from highly ranked pages are given higher importance. It revolutionized search ranking by using link structure rather than just keywords.
+        </div>
+
+        <h4>The Logic: "Voting"</h4>
+        <ul>
+            <li><strong>Link as a Vote:</strong> When Page A links to Page B, it transfers a portion of its importance to B.</li>
+            <li><strong>Quality of Vote:</strong> A vote from an authoritative page (e.g., high-traffic website) has more value.</li>
+            <li><strong>Recursive Nature:</strong> A page’s rank depends on the rank of pages linking to it, making PageRank iterative and self-reinforcing.</li>
+            <li><strong>Distributed Voting:</strong> A page with many outbound links distributes its rank across all its links.</li>
+        </ul>
+
+        <h4>ASCII Example of Link Structure</h4>
+        <pre>
+   A ----> B
+   ^       |
+   |       v
+   D <---- C
+
+  A links to B
+  B links to C
+  C links to D
+  D links to A
+        </pre>
+
+        <p>This simple cycle demonstrates how rank keeps flowing among pages.</p>
+
+        <h4>The Mathematical Formula</h4>
+        <p><code>PR(A) = (1 - d) + d * (PR(T1)/C(T1) + PR(T2)/C(T2) + ... + PR(Tn)/C(Tn))</code></p>
+
+        <ul>
+            <li><strong>PR(A):</strong> PageRank of page A.</li>
+            <li><strong>Ti:</strong> Pages linking to A.</li>
+            <li><strong>PR(Ti):</strong> Current PageRank of Ti.</li>
+            <li><strong>C(Ti):</strong> Number of outgoing links of Ti. The rank is divided equally among all outgoing links.</li>
+            <li><strong>d (Damping Factor):</strong> Usually 0.85. Represents the probability that the user follows a link rather than jumping randomly.</li>
+        </ul>
+
+        <h4>The Random Surfer Model</h4>
+        <p>The algorithm assumes a user navigates the web randomly. At each step:</p>
+        <p>1. With 85% probability (d), the user follows a link on the page.<br>
+           2. With 15% probability (1 - d), the user teleports to any random page.</p>
+
+        <h4>ASCII Flow of Random Surfer</h4>
+        <pre>
+   [Page X]
+      |
+      | 85% (follow link)
+      v
+   [Linked Page]
+
+   15% (teleport)
+      |
+      v
+   [Any Random Page]
+        </pre>
+
+        <p>This model prevents two major problems:</p>
+
+        <ul>
+            <li><strong>Spider Traps:</strong> A group of pages linking only to each other can trap rank forever.
+                <pre>
+    A <--> B <--> C
+     ^            |
+     |------------|
+                </pre>
+            </li>
+
+            <li><strong>Dead Ends:</strong> Pages with no outgoing links cause the rank to “leak”.
+                <pre>
+    A --> B --> C --> D
+                 (no outbound links)
+                </pre>
+            </li>
+        </ul>
+
+        <p>Teleportation redistributes rank globally, keeping the computation stable. PageRank is computed iteratively until values converge. It became the foundation of early Google ranking and remains widely used in graph mining, influence analysis, and social network algorithms.</p>
+
+    </div>
+</article>
+
+
+      <!-- Q22 -->
+<article class="question-card" id="q22">
+    <div class="card-header">
+        <h3>22. Social Network Mining Notes</h3>
+        <span class="chevron">▼</span>
+    </div>
+
+    <div class="card-content">
+
+        <h5>1. Social Network as a Graph</h5>
+        <p>A social network is represented as a graph G(V, E) where V refers to users and E refers to relationships. In RGPV theory, a social graph helps in modeling interactions for studying behaviour, influence and connectivity patterns. Vertices store user attributes such as age, location, interests or activity level. Edges represent different types of relationships like friendship, following, communication or co-membership.</p>
+
+        <ul>
+            <li><strong>Vertices (V):</strong> Represent entities such as users, groups, or organizations. They store properties like demographics, preferences, degree of activity and role in the network.</li>
+
+            <li><strong>Edges (E):</strong> Represent interactions.
+                <ul>
+                    <li><strong>Directed:</strong> One-way relationships such as Twitter follows and Instagram follows.</li>
+                    <li><strong>Undirected:</strong> Mutual connections such as Facebook friendships.</li>
+                    <li><strong>Weighted:</strong> Represent strength of interaction based on number of messages, comments, likes or frequency of communication.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <p>These graphs may be simple, weighted, directed, undirected or dynamic depending on how relationships change over time. Social network graphs form the foundation for performing analysis tasks like centrality, clustering, influence modelling and prediction.</p>
+
+        <h5>2. Mining Tasks (What do we look for?)</h5>
+        <p>Social network mining focuses on extracting meaningful patterns from large-scale social interactions. It includes structural analysis, behavioural study, influence modelling and prediction. Core tasks include:</p>
+
+        <ul>
+            <li><strong>Centrality Analysis:</strong> Used to identify important or influential users in the network.
+                <ul>
+                    <li><strong>Degree Centrality:</strong> Measures number of direct connections. High-degree nodes act as popular users.</li>
+                    <li><strong>Betweenness Centrality:</strong> Identifies users who serve as bridges between different groups, enabling control of information flow.</li>
+                    <li><strong>Closeness and Eigenvector Centrality:</strong> Used for ranking nodes based on reachability and influence.</li>
+                </ul>
+            </li>
+
+            <li><strong>Community Detection:</strong> Finds clusters of users with similar interests or strong connectivity. Helps in marketing, group recommendation and topic discovery.</li>
+
+            <li><strong>Link Prediction:</strong> Predicts missing or future relationships. Used in People You May Know features. Common methods include Jaccard Coefficient, Preferential Attachment and Adamic–Adar Index.</li>
+
+            <li><strong>Influence Propagation:</strong> Studies how information spreads across the network. Useful for viral marketing, trend analysis and diffusion modelling.</li>
+
+            <li><strong>Anomaly Detection:</strong> Identifies fake accounts, bots, or unusual behaviour patterns to improve security and trust.</li>
+        </ul>
+
+        <h5>3. Recommender Systems</h5>
+        <p>Recommender systems in social networks filter information to provide personalized suggestions. They use user behaviour, profile attributes and graph connections to make predictions.</p>
+
+        <ul>
+            <li><strong>Collaborative Filtering:</strong> Works by analyzing similarity among users or similarity among items.
+                <ul>
+                    <li><strong>User-User CF:</strong> Users with similar behaviour receive similar recommendations.</li>
+                    <li><strong>Item-Item CF:</strong> Items frequently liked together are recommended to suitable users.</li>
+                </ul>
+            </li>
+
+            <li><strong>Content-Based Filtering:</strong> Uses attributes of items such as tags, keywords or categories. Users receive recommendations similar to what they previously liked.</li>
+
+            <li><strong>Hybrid Methods:</strong> Combine collaborative and content-based approaches for accuracy. Used in platforms like YouTube, Amazon and Netflix.</li>
+        </ul>
+
+        <p>Overall, social network mining helps in understanding user behaviour, improving recommendations, detecting communities, enhancing security and enabling data-driven decision making.</p>
+
+    </div>
+</article>
+
+
+    </main>
+
+    <button id="backToTop">▲</button>
+
+    <script>
+        // --- UX & Functionality ---
+
+        // 1. Accordion Logic
+        document.querySelectorAll('.card-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const card = header.parentElement;
+                // Close others (optional, keep commented for multi-open)
+                // document.querySelectorAll('.question-card.expanded').forEach(c => c !== card && c.classList.remove('expanded'));
+                card.classList.toggle('expanded');
+            });
+        });
+
+        // 2. Navigation
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        // Generate Nav Links from Headers
+        const questions = document.querySelectorAll('.question-card');
+        questions.forEach(q => {
+            const title = q.querySelector('h3').innerText;
+            const link = document.createElement('a');
+            link.href = '#' + q.id;
+            link.className = 'nav-link';
+            link.innerText = title;
+            link.onclick = () => {
+                mobileNav.classList.remove('open');
+                setTimeout(() => q.classList.add('expanded'), 300);
+            };
+            mobileNav.appendChild(link);
+        });
+
+        menuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+        });
+
+        // 3. Search Filter
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            questions.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if(text.includes(term)) {
+                    card.style.display = 'block';
+                    if(term.length > 2) card.classList.add('expanded');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // 4. Theme Toggle
+        const themeBtn = document.getElementById('themeBtn');
+        const body = document.body;
+        
+        if(localStorage.getItem('theme') === 'light') {
+            body.setAttribute('data-theme', 'light');
+            themeBtn.innerText = '☾';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            if(body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                themeBtn.innerText = '☀';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeBtn.innerText = '☾';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // 5. Back To Top
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+
+    </script>
+</body>
+</html>
